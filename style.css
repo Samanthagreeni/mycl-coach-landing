@@ -35,6 +35,19 @@ ul, ol { padding: 0; list-style: none; }
 .logo__dot::before { content: "✦"; font-size: 13px; vertical-align: super; margin-right: 2px; }
 .logo { display: inline-flex; flex-direction: row-reverse; align-items: baseline; gap: 2px; }
 
+/* Burger */
+.burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 11px; background: none; border: 0; cursor: pointer; }
+.burger span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .25s, opacity .2s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mmenu { border-top: 1px solid var(--line); background: #fff; padding: 8px 0 20px; max-height: calc(100vh - 64px); overflow-y: auto; }
+.mmenu[hidden] { display: none; }
+.mmenu nav { display: flex; flex-direction: column; }
+.mmenu nav a:not(.btn) { padding: 16px 4px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.mmenu .btn { margin-top: 20px; text-align: center; }
+@media (min-width: 901px) { .mmenu { display: none; } }
+
 /* Buttons */
 .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; background: var(--brand-d); color: #fff; font-weight: 700; font-size: 16px; border: 1.5px solid var(--brand-d); cursor: pointer; font-family: inherit; transition: background .15s; }
 .btn:hover { background: var(--brand-dd); border-color: var(--brand-dd); }
@@ -159,8 +172,8 @@ details p { margin-top: 10px; color: var(--muted); }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .nav__links { display: none; }
-  .nav .btn { margin-left: auto; }
+  .nav__links, .nav__cta { display: none; }
+  .burger { display: flex; margin-left: auto; }
   .hero__in, .scene, .who, .apply { grid-template-columns: 1fr; gap: 40px; }
   .grid--3 { grid-template-columns: 1fr; gap: 28px; }
   .steps { grid-template-columns: 1fr 1fr; row-gap: 36px; }

@@ -49,3 +49,16 @@ form.addEventListener('submit', (e) => {
   form.hidden = true;
   thanks.hidden = false;
 });
+
+// 모바일 메뉴(햄버거)
+const burger = document.getElementById('burger');
+const mmenu = document.getElementById('mobileMenu');
+function setMenu(open) {
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  mmenu.hidden = !open;
+}
+burger.addEventListener('click', () => setMenu(mmenu.hidden));
+mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+window.matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
